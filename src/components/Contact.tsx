@@ -1,68 +1,44 @@
-import { MdArrowOutward, MdCopyright } from "react-icons/md";
-import "./styles/Contact.css";
+import { MdArrowOutward } from "react-icons/md";
+import { profile } from "../data/portfolioData";
+import { useReveal } from "../hooks/useReveal";
 
 const Contact = () => {
+  const { ref, visible } = useReveal<HTMLElement>();
+
   return (
-    <div className="contact-section section-container" id="contact">
-      <div className="contact-container">
-        <h3>Contact</h3>
-        <div className="contact-flex">
-          <div className="contact-box">
-            <h4>Email</h4>
-            <p>
-              <a href="mailto:msohan2420186@bscse.uiu.ac.bd" data-cursor="disable">
-                msohan2420186@bscse.uiu.ac.bd
-              </a>
-            </p>
-            <h4>Education</h4>
-            <p>BSc in Computer Science, UIU</p>
-          </div>
-          <div className="contact-box">
-            <h4>Social</h4>
+    <section className={`section reveal ${visible ? "is-visible" : ""}`} id="contact" ref={ref}>
+      <div className="container">
+        <h2 className="section-heading">Contact</h2>
+        <p className="contact-prose">
+          Open to software engineering internships, junior developer roles, and collaborative projects. Feel free to reach out directly via email or connect on GitHub.
+        </p>
+
+        <div className="contact-actions">
+          <a href={`mailto:${profile.email}`} className="inline-link">
+            <span>{profile.email}</span>
+            <MdArrowOutward size={14} />
+          </a>
+
+          <a href={profile.phoneHref} className="inline-link">
+            <span>{profile.phone}</span>
+            <MdArrowOutward size={14} />
+          </a>
+
+          {profile.socials.map((social) => (
             <a
-              href="https://github.com/naiimur-rahman"
+              key={social.label}
+              href={social.href}
               target="_blank"
-              data-cursor="disable"
-              className="contact-social"
+              rel="noopener noreferrer"
+              className="inline-link"
             >
-              Github <MdArrowOutward />
+              <span>{social.label}</span>
+              <MdArrowOutward size={14} />
             </a>
-            <a
-              href="https://facebook.com/naimur.env"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Facebook <MdArrowOutward />
-            </a>
-            <a
-              href="https://x.com/naiimur"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              X <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com/naimur.env"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
-            </a>
-          </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Naimur Rahman</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2026
-            </h5>
-          </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

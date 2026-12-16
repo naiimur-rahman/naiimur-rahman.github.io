@@ -1,80 +1,117 @@
-import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverLinks from "./HoverLinks";
-import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
-import "./styles/Navbar.css";
+import { useState } from "react";
+import { MdClose, MdDarkMode, MdLightMode, MdMenu } from "react-icons/md";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+interface NavbarProps {
+  theme: "light" | "dark";
+  activeSection: string;
+  onToggleTheme: () => void;
+  onOpenCommand: () => void;
+}
 
-const Navbar = () => {
-  useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+const navItems = [
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Work" },
+  { id: "achievements", label: "Awards" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Stack" },
+  { id: "contact", label: "Contact" },
+];
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
+const Navbar = ({ theme, activeSection, onToggleTheme, onOpenCommand }: NavbarProps) => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
-  }, []);
   return (
-    <>
-      <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Naimur Rahman
+    <header className="nav-header no-print">
+      <div className="container nav-inner">
+        <a href="#top" className="nav-brand" onClick={() => setMenuOpen(false)}>
+          <img src="/new_logo.png" alt="Naimur Rahman" className="nav-avatar" />
+          <span>naimur.</span>
         </a>
-        <a
-          href="mailto:msohan2420186@bscse.uiu.ac.bd"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          msohan2420186@bscse.uiu.ac.bd
-        </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="EXPERIENCE" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
+
+        <div className="nav-right">
+          <nav aria-label="Primary navigation">
+            <ul className="nav-links">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={activeSection === item.id ? "active" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="text-btn kbd-hint"
+              onClick={onOpenCommand}
+              aria-label="Open quick command menu"
+              title="Quick actions (Cmd+K)"
+            >
+              <span>⌘K</span>
+            </button>
+            <button
+              type="button"
+              className="text-btn"
+              onClick={() => window.print()}
+              aria-label="Save resume as PDF"
+              title="Print / Save as PDF"
+            >
+              Resume
+            </button>
+            <button
+              type="button"
+              className="text-btn"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              {theme === "light" ? <MdDarkMode size={15} /> : <MdLightMode size={15} />}
+            </button>
+            <button
+              type="button"
+              className="text-btn mobile-menu-btn"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {menuOpen ? <MdClose size={17} /> : <MdMenu size={17} />}
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
-    </>
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          <div className="container mobile-nav-inner">
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={activeSection === item.id ? "active" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              className="mobile-cmd-btn"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenCommand();
+              }}
+            >
+              Quick Actions
+            </button>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };
 

@@ -1,15 +1,34 @@
-import "./styles/About.css";
+import { profile } from "../data/portfolioData";
+import { useReveal } from "../hooks/useReveal";
 
 const About = () => {
+  const { ref, visible } = useReveal<HTMLElement>();
+
   return (
-    <div className="about-section" id="about">
-      <div className="about-me">
-        <h3 className="title">About Me</h3>
-        <p className="para">
-          Computer Science student at United International University (UIU), currently learning programming from the ground up. I am exploring various technologies, including Java, C++, HTML, XML, CSS, JavaScript, PHP, and SQL. My main interests are in web development, software engineering, and databases. I enjoy applying my knowledge to real-world problems.
-        </p>
+    <section className={`section reveal ${visible ? "is-visible" : ""}`} id="about" ref={ref}>
+      <div className="container">
+        <h2 className="section-heading">About &amp; Education</h2>
+        <p className="about-prose">{profile.about}</p>
+
+        <div className="spec-table">
+          <div className="spec-row">
+            <span className="spec-key">Degree</span>
+            <div className="spec-val">
+              {profile.education.degree}
+              <span className="spec-sub">{profile.education.institution}</span>
+            </div>
+          </div>
+          <div className="spec-row">
+            <span className="spec-key">Coursework</span>
+            <div className="spec-val">{profile.education.focus.join(" · ")}</div>
+          </div>
+          <div className="spec-row">
+            <span className="spec-key">Location</span>
+            <div className="spec-val">{profile.location}</div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
