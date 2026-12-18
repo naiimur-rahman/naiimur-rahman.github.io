@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaGithub } from "react-icons/fa6";
-import { MdChevronLeft, MdChevronRight, MdClose, MdOpenInNew } from "react-icons/md";
+import { MdArrowOutward, MdChevronLeft, MdChevronRight, MdClose, MdOpenInNew } from "react-icons/md";
 import { ProjectItem, projects } from "../data/portfolioData";
 import { useReveal } from "../hooks/useReveal";
 
@@ -83,6 +83,17 @@ const Projects = () => {
                 <div className="work-footer">
                   <div className="work-stack">{project.tools.join(" · ")}</div>
                   <div className="work-actions no-print">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="preview-btn"
+                      >
+                        <span>Live</span>
+                        <MdArrowOutward size={12} />
+                      </a>
+                    )}
                     {project.repoUrl && (
                       <a
                         href={project.repoUrl}

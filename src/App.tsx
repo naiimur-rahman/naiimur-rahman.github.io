@@ -10,13 +10,13 @@ import Skills from "./components/Skills";
 import AiWorkflow from "./components/AiWorkflow";
 import Contact from "./components/Contact";
 import CommandPalette from "./components/CommandPalette";
+import PrintResume from "./components/PrintResume";
 import { profile } from "./data/portfolioData";
 
 const App = () => {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     const saved = localStorage.getItem("portfolio-theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return saved === "dark" ? "dark" : "light";
   });
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("projects");
@@ -67,43 +67,46 @@ const App = () => {
   };
 
   return (
-    <div className="portfolio-shell">
-      <div
-        className="scroll-progress no-print"
-        style={{ width: `${scrollProgress}%` }}
-        aria-hidden="true"
-      />
-      <Navbar
-        theme={theme}
-        activeSection={activeSection}
-        onToggleTheme={toggleTheme}
-        onOpenCommand={() => setCommandOpen(true)}
-      />
-      <main>
-        <Hero />
-        <Experience />
-        <Projects />
-        <Achievements />
-        <About />
-        <Skills />
-        <AiWorkflow />
-        <Contact />
-      </main>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <span>{profile.email}</span>
-        </div>
-      </footer>
-      <CommandPalette
-        open={commandOpen}
-        theme={theme}
-        onClose={() => setCommandOpen(false)}
-        onToggleTheme={toggleTheme}
-      />
-    </div>
+    <>
+      <div className="portfolio-shell screen-only">
+        <div
+          className="scroll-progress no-print"
+          style={{ width: `${scrollProgress}%` }}
+          aria-hidden="true"
+        />
+        <Navbar
+          theme={theme}
+          activeSection={activeSection}
+          onToggleTheme={toggleTheme}
+          onOpenCommand={() => setCommandOpen(true)}
+        />
+        <main>
+          <Hero />
+          <Experience />
+          <Projects />
+          <Achievements />
+          <About />
+          <Skills />
+          <AiWorkflow />
+          <Contact />
+        </main>
+        <footer className="site-footer">
+          <div className="container footer-inner">
+            <span>
+              © {new Date().getFullYear()} {profile.name}
+            </span>
+            <span>{profile.email}</span>
+          </div>
+        </footer>
+        <CommandPalette
+          open={commandOpen}
+          theme={theme}
+          onClose={() => setCommandOpen(false)}
+          onToggleTheme={toggleTheme}
+        />
+      </div>
+      <PrintResume />
+    </>
   );
 };
 

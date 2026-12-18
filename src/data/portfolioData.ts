@@ -15,6 +15,7 @@ export interface ProjectItem {
   metrics: string[];
   tools: string[];
   image: string;
+  liveUrl?: string;
   repoUrl?: string;
 }
 
@@ -40,6 +41,7 @@ export const profile = {
   subtitle: "Computer Science Undergraduate · United International University (UIU)",
   availability: "Open to Internships & Junior Developer Roles",
   location: "Dhaka, Bangladesh",
+  address: "Mirpur-1, Dhaka-1216, Bangladesh",
   email: "msohan2420186@bscse.uiu.ac.bd",
   phone: "+88096-96-847-847",
   phoneHref: "tel:+8809696847847",
@@ -48,14 +50,21 @@ export const profile = {
   about:
     "Currently pursuing a BSc in Computer Science & Engineering at United International University (UIU), I focus on building reliable, user-friendly software from the ground up. Alongside my R&D work and core foundation in algorithms and database systems, I specialize in full-stack web development, Java & Spring Boot backend architecture, and clean UI/UX design.",
   education: {
-    degree: "BSc in Computer Science & Engineering",
+    degree: "BSc in Computer Science & Engineering (Ongoing)",
     institution: "United International University (UIU)",
+    period: "2024 — Present",
     focus: [
       "Structured Programming Language",
       "Object-Oriented Programming",
       "Advanced Object-Oriented Programming",
       "System Analysis and Design",
       "Database Management Systems",
+    ],
+    history: [
+      { exam: "HSC", year: "2023", institution: "Noubahini College, Dhaka", result: "GPA 5.00" },
+      { exam: "SSC", year: "2021", institution: "Monipur High School and College", result: "GPA 5.00" },
+      { exam: "JSC", year: "2018", institution: "Monipur High School and College", result: "GPA 5.00" },
+      { exam: "PEC", year: "2015", institution: "Monipur High School and College", result: "GPA 5.00" },
     ],
   },
   socials: [
@@ -88,6 +97,7 @@ export const projects: ProjectItem[] = [
     metrics: ["500+ curated links", "16,000+ total visitors", "~60 daily avg visitors"],
     tools: ["UI/UX Design", "Web Development", "Resource Management"],
     image: "/images/linksphere.png",
+    liveUrl: "https://uiulinks.vercel.app",
   },
   {
     id: "bus-tracker",
@@ -100,6 +110,7 @@ export const projects: ProjectItem[] = [
     metrics: ["4 bus routes tracked", "4–5 hrs daily active usage"],
     tools: ["JavaScript", "Responsive Design", "UI/UX Optimization"],
     image: "/images/bus.png",
+    liveUrl: "https://uiubustracker.vercel.app",
     repoUrl: "https://github.com/naiimur-rahman/UIU-Bus-Tracker",
   },
   {
@@ -113,6 +124,7 @@ export const projects: ProjectItem[] = [
     metrics: ["30 peak concurrent users", "Real-time WebSockets"],
     tools: ["JavaScript", "Node.js", "Socket.io", "Privacy-First UI"],
     image: "/images/incognito.png",
+    liveUrl: "https://uiuchat.vercel.app",
     repoUrl: "https://github.com/naiimur-rahman/UIU-Incognito-Chat",
   },
   {
@@ -126,6 +138,7 @@ export const projects: ProjectItem[] = [
     metrics: ["1,000+ students reached"],
     tools: ["JavaScript", "HTML5", "CSS3", "GitHub Pages"],
     image: "/images/cgpa.png",
+    liveUrl: "https://naiimur-rahman.github.io/UIU-CGPA-Calculator/",
     repoUrl: "https://github.com/naiimur-rahman/UIU-CGPA-Calculator",
   },
 ];

@@ -1051,15 +1051,131 @@ main {
   }
 }
 
+.print-resume {
+  display: none;
+}
+
 @media print {
-  .hero-section,
-  .section {
-    padding: 16px 0;
+  @page {
+    margin: 14mm 15mm;
+    size: A4;
   }
 
-  .work-item {
-    break-inside: avoid;
-    padding: 8px 0;
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-resume {
+    display: block !important;
+    color: #111111;
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .pr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid #111111;
+  }
+
+  .pr-identity {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pr-name {
+    margin: 0 0 2px 0;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111111;
+  }
+
+  .pr-role {
     margin: 0;
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: #3f3f46;
+  }
+
+  .pr-uni {
+    margin: 1px 0 0 0;
+    font-size: 9pt;
+    color: #52525b;
+  }
+
+  .pr-contact {
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 8.5pt;
+    color: #3f3f46;
+    line-height: 1.45;
+  }
+
+  .pr-section {
+    margin-bottom: 11px;
+    break-inside: avoid;
+  }
+
+  .pr-heading {
+    margin: 0 0 5px 0;
+    padding-bottom: 2px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0f766e;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .pr-item {
+    margin-bottom: 7px;
+    break-inside: avoid;
+  }
+
+  .pr-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .pr-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 9.5pt;
+  }
+
+  .pr-date {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    color: #52525b;
+    white-space: nowrap;
+  }
+
+  .pr-text {
+    margin: 2px 0;
+    color: #27272a;
+  }
+
+  .pr-meta {
+    font-size: 8.5pt;
+    color: #52525b;
+  }
+
+  .pr-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .pr-skill-row {
+    font-size: 9pt;
+    color: #27272a;
   }
 }

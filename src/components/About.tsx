@@ -12,7 +12,7 @@ const About = () => {
 
         <div className="spec-table">
           <div className="spec-row">
-            <span className="spec-key">Degree</span>
+            <span className="spec-key">{profile.education.period}</span>
             <div className="spec-val">
               {profile.education.degree}
               <span className="spec-sub">{profile.education.institution}</span>
@@ -22,9 +22,20 @@ const About = () => {
             <span className="spec-key">Coursework</span>
             <div className="spec-val">{profile.education.focus.join(" · ")}</div>
           </div>
+          {profile.education.history.map((item) => (
+            <div className="spec-row" key={`${item.exam}-${item.year}`}>
+              <span className="spec-key">
+                {item.exam} ({item.year})
+              </span>
+              <div className="spec-val">
+                {item.institution}
+                <span className="spec-sub">{item.result}</span>
+              </div>
+            </div>
+          ))}
           <div className="spec-row">
             <span className="spec-key">Location</span>
-            <div className="spec-val">{profile.location}</div>
+            <div className="spec-val">{profile.address}</div>
           </div>
         </div>
       </div>
